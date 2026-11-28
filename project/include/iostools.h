@@ -118,6 +118,32 @@ double iostools_audio_output_volume(void);
 bool iostools_audio_headphones_connected(void);
 void iostools_audio_start_monitoring(void);
 
+bool iostools_motion_available(int sensor);
+bool iostools_motion_active(int sensor);
+void iostools_motion_start(int sensor, double interval);
+void iostools_motion_stop(int sensor);
+double iostools_motion_value(int sensor, int index);
+void iostools_motion_set_shake_detection(bool enabled, double threshold);
+void iostools_motion_stop_all(void);
+
+bool iostools_flashlight_available(void);
+bool iostools_flashlight_is_on(void);
+double iostools_flashlight_level(void);
+bool iostools_flashlight_set(bool enabled, double level);
+
+void iostools_speech_speak(const char *text, const char *language, double rate, double pitch, double volume, bool interrupt);
+void iostools_speech_stop(bool immediate);
+void iostools_speech_pause(void);
+void iostools_speech_resume(void);
+bool iostools_speech_is_speaking(void);
+bool iostools_speech_is_paused(void);
+char *iostools_speech_languages(void);
+
+int iostools_biometrics_type(void);
+bool iostools_biometrics_available(void);
+bool iostools_biometrics_device_secure(void);
+void iostools_biometrics_authenticate(int requestId, const char *reason, const char *fallbackTitle, bool allowPasscode);
+
 #ifdef __cplusplus
 }
 #endif

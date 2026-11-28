@@ -4,8 +4,8 @@
 	"license": "MIT",
 	"tags": ["ios", "objective-c", "native", "extension", "lime", "openfl", "flixel", "cpp", "mobile"],
 	"description": "A library for Haxe/Lime that gives access to native iOS features using Objective-C.",
-	"version": "1.0.0",
-	"releasenote": "Initial release.",
+	"version": "1.1.0",
+	"releasenote": "Motion sensors, shake detection, flashlight, text to speech and biometrics.",
 	"classPath": "source",
 	"contributors": ["Brenninho123"],
 	"dependencies": {}

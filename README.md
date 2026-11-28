@@ -33,6 +33,10 @@ Every class lives in the `ios` package and only exists when compiling for iOS, s
 | `ios.Notifications` | Local notifications, cancel, clear and foreground presentation |
 | `ios.Network` | Connection state and type (Wi-Fi, cellular, wired), expensive/constrained paths |
 | `ios.Audio` | Audio session category, activation, other audio playing, output volume, headphones |
+| `ios.Motion` | Accelerometer, gyroscope, magnetometer, device attitude (roll, pitch, yaw, heading), gravity, user acceleration, barometer and shake detection |
+| `ios.Flashlight` | Turn the torch on and off with a brightness level |
+| `ios.Speech` | Text to speech with language, rate, pitch and volume, pause and resume |
+| `ios.Biometrics` | Face ID, Touch ID and Optic ID detection and authentication, with passcode fallback |
 | `ios.Callback` | Global listener for every native event |
 
 ## Usage
@@ -74,6 +78,32 @@ class Main
 #end
 ```
 
+### Sensors, flashlight, speech and biometrics
+
+```haxe
+Motion.start(DEVICE_MOTION, 60);
+Motion.enableShakeDetection();
+
+var tilt:Float = Motion.roll;
+var gravity:MotionVector = Motion.getGravity();
+
+Flashlight.turnOn(0.5);
+
+Speech.language = "pt-BR";
+Speech.speak("Boa sorte!");
+
+if (Biometrics.available)
+{
+	Biometrics.authenticate("Unlock your save", function(result:BiometricResult):Void
+	{
+		if (result.success)
+			Toast.show("Unlocked");
+	});
+}
+```
+
+Sensors are read when you ask for a value, so call `Motion.start` once and read the values every frame. Stop them with `Motion.stop` or `Motion.stopAll` when you don't need them, because they use battery.
+
 ## Events
 
 Some features keep sending events after they start. Listen to all of them through `ios.Callback`:
@@ -111,7 +141,10 @@ Callback.addListener(function(event:String, data:Dynamic):Void
 | `notification_scheduled` | `identifier`, `success`, `error` |
 | `notification_received` | `identifier` |
 | `notification_opened` | `identifier`, `action` |
-| `alert`, `prompt`, `share`, `permission` | Results of the matching calls, also delivered to their own callbacks |
+| `shake` | `force` |
+| `speech_start` | `text` |
+| `speech_finish` | `text`, `cancelled` |
+| `alert`, `prompt`, `share`, `permission`, `biometrics` | Results of the matching calls, also delivered to their own callbacks |
 
 All events are delivered on the main thread.
 
@@ -125,6 +158,8 @@ iOS needs a usage description before asking for some permissions, otherwise the 
 | `MICROPHONE` | `NSMicrophoneUsageDescription` |
 | `PHOTOS` | `NSPhotoLibraryUsageDescription` |
 | `PHOTOS_ADD_ONLY` | `NSPhotoLibraryAddUsageDescription` |
+| `Biometrics.authenticate` with Face ID | `NSFaceIDUsageDescription` |
+| `Motion.start(ALTIMETER)` | `NSMotionUsageDescription` |
 
 To open other apps with `App.canOpenURL`, add their schemes to `LSApplicationQueriesSchemes`.
 

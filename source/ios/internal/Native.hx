@@ -119,5 +119,30 @@ extern class Native
 	@:native("iostools_audio_output_volume") static function audioOutputVolume():Float;
 	@:native("iostools_audio_headphones_connected") static function audioHeadphonesConnected():Bool;
 	@:native("iostools_audio_start_monitoring") static function audioStartMonitoring():Void;
+	@:native("iostools_motion_available") static function motionAvailable(sensor:Int):Bool;
+	@:native("iostools_motion_active") static function motionActive(sensor:Int):Bool;
+	@:native("iostools_motion_start") static function motionStart(sensor:Int, interval:Float):Void;
+	@:native("iostools_motion_stop") static function motionStop(sensor:Int):Void;
+	@:native("iostools_motion_value") static function motionValue(sensor:Int, index:Int):Float;
+	@:native("iostools_motion_set_shake_detection") static function motionSetShakeDetection(enabled:Bool, threshold:Float):Void;
+	@:native("iostools_motion_stop_all") static function motionStopAll():Void;
+
+	@:native("iostools_flashlight_available") static function flashlightAvailable():Bool;
+	@:native("iostools_flashlight_is_on") static function flashlightIsOn():Bool;
+	@:native("iostools_flashlight_level") static function flashlightLevel():Float;
+	@:native("iostools_flashlight_set") static function flashlightSet(enabled:Bool, level:Float):Bool;
+
+	@:native("iostools_speech_speak") static function speechSpeak(text:ConstCharStar, language:ConstCharStar, rate:Float, pitch:Float, volume:Float, interrupt:Bool):Void;
+	@:native("iostools_speech_stop") static function speechStop(immediate:Bool):Void;
+	@:native("iostools_speech_pause") static function speechPause():Void;
+	@:native("iostools_speech_resume") static function speechResume():Void;
+	@:native("iostools_speech_is_speaking") static function speechIsSpeaking():Bool;
+	@:native("iostools_speech_is_paused") static function speechIsPaused():Bool;
+	@:native("iostools_speech_languages") static function speechLanguages():RawPointer<Char>;
+
+	@:native("iostools_biometrics_type") static function biometricsType():Int;
+	@:native("iostools_biometrics_available") static function biometricsAvailable():Bool;
+	@:native("iostools_biometrics_device_secure") static function biometricsDeviceSecure():Bool;
+	@:native("iostools_biometrics_authenticate") static function biometricsAuthenticate(requestId:Int, reason:ConstCharStar, fallbackTitle:ConstCharStar, allowPasscode:Bool):Void;
 }
 #end

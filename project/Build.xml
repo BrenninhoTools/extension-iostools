@@ -26,6 +26,10 @@
 		<file name="${IOSTOOLS_DIR}/src/Notifications.mm" />
 		<file name="${IOSTOOLS_DIR}/src/Network.mm" />
 		<file name="${IOSTOOLS_DIR}/src/Audio.mm" />
+		<file name="${IOSTOOLS_DIR}/src/Motion.mm" />
+		<file name="${IOSTOOLS_DIR}/src/Flashlight.mm" />
+		<file name="${IOSTOOLS_DIR}/src/Speech.mm" />
+		<file name="${IOSTOOLS_DIR}/src/Biometrics.mm" />
 	</files>
 
 	<target id="haxe" if="iphone">

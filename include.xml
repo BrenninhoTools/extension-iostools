@@ -9,5 +9,7 @@
 		<dependency name="UserNotifications.framework" />
 		<dependency name="StoreKit.framework" />
 		<dependency name="Network.framework" />
+		<dependency name="CoreMotion.framework" />
+		<dependency name="LocalAuthentication.framework" />
 	</section>
 </project>
