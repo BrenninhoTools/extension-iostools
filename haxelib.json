@@ -1,11 +1,11 @@
 {
 	"name": "extension-iostools",
-	"url": "https://github.com/BrenninhoTools/extension-iostools",
+	"url": "https://github.com/MultiSliceCrew/extension-iostools",
 	"license": "MIT",
 	"tags": ["ios", "objective-c", "native", "extension", "lime", "openfl", "flixel", "cpp", "mobile"],
 	"description": "A library for Haxe/Lime that gives access to native iOS features using Objective-C.",
-	"version": "1.1.0",
-	"releasenote": "Motion sensors, shake detection, flashlight, text to speech and biometrics.",
+	"version": "2.0.0",
+	"releasenote": "Classes moved into packages. Adds Keychain, Gamepad, Core Haptics, Accessibility, Game Center, screen events and alternate icons.",
 	"classPath": "source",
 	"contributors": ["Brenninho123"],
 	"dependencies": {}
