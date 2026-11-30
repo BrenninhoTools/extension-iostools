@@ -52,6 +52,11 @@ extern class Native
 	@:native("iostools_app_request_review") static function appRequestReview():Void;
 	@:native("iostools_app_set_badge") static function appSetBadge(count:Int):Void;
 	@:native("iostools_app_get_badge") static function appGetBadge():Int;
+	@:native("iostools_app_supports_alternate_icons") static function appSupportsAlternateIcons():Bool;
+	@:native("iostools_app_alternate_icon") static function appAlternateIcon():RawPointer<Char>;
+	@:native("iostools_app_set_alternate_icon") static function appSetAlternateIcon(requestId:Int, name:ConstCharStar):Void;
+	@:native("iostools_app_is_testflight") static function appIsTestFlight():Bool;
+	@:native("iostools_app_open_app_store") static function appOpenAppStore(appId:ConstCharStar):Bool;
 
 	@:native("iostools_paths_documents") static function pathsDocuments():RawPointer<Char>;
 	@:native("iostools_paths_library") static function pathsLibrary():RawPointer<Char>;
@@ -79,12 +84,19 @@ extern class Native
 	@:native("iostools_screen_safe_area_right") static function screenSafeAreaRight():Float;
 	@:native("iostools_screen_max_fps") static function screenMaxFPS():Int;
 	@:native("iostools_screen_is_captured") static function screenIsCaptured():Bool;
+	@:native("iostools_screen_start_monitoring") static function screenStartMonitoring():Void;
+	@:native("iostools_screen_stop_monitoring") static function screenStopMonitoring():Void;
 
 	@:native("iostools_haptic_supported") static function hapticSupported():Bool;
 	@:native("iostools_haptic_impact") static function hapticImpact(style:Int, intensity:Float):Void;
 	@:native("iostools_haptic_notification") static function hapticNotification(type:Int):Void;
 	@:native("iostools_haptic_selection") static function hapticSelection():Void;
 	@:native("iostools_haptic_vibrate") static function hapticVibrate():Void;
+	@:native("iostools_haptic_advanced_supported") static function hapticAdvancedSupported():Bool;
+	@:native("iostools_haptic_transient") static function hapticTransient(intensity:Float, sharpness:Float):Bool;
+	@:native("iostools_haptic_continuous") static function hapticContinuous(intensity:Float, sharpness:Float, duration:Float):Bool;
+	@:native("iostools_haptic_pattern") static function hapticPattern(json:ConstCharStar):Bool;
+	@:native("iostools_haptic_stop") static function hapticStop():Void;
 
 	@:native("iostools_alert_show") static function alertShow(requestId:Int, title:ConstCharStar, message:ConstCharStar, buttons:ConstCharStar, style:Int, cancelIndex:Int, destructiveIndex:Int):Void;
 	@:native("iostools_alert_prompt") static function alertPrompt(requestId:Int, title:ConstCharStar, message:ConstCharStar, placeholder:ConstCharStar, text:ConstCharStar, confirm:ConstCharStar, cancel:ConstCharStar, secure:Bool):Void;
@@ -144,5 +156,54 @@ extern class Native
 	@:native("iostools_biometrics_available") static function biometricsAvailable():Bool;
 	@:native("iostools_biometrics_device_secure") static function biometricsDeviceSecure():Bool;
 	@:native("iostools_biometrics_authenticate") static function biometricsAuthenticate(requestId:Int, reason:ConstCharStar, fallbackTitle:ConstCharStar, allowPasscode:Bool):Void;
+
+	@:native("iostools_keychain_set") static function keychainSet(key:ConstCharStar, value:ConstCharStar, syncable:Bool):Bool;
+	@:native("iostools_keychain_get") static function keychainGet(key:ConstCharStar):RawPointer<Char>;
+	@:native("iostools_keychain_has") static function keychainHas(key:ConstCharStar):Bool;
+	@:native("iostools_keychain_remove") static function keychainRemove(key:ConstCharStar):Bool;
+	@:native("iostools_keychain_keys") static function keychainKeys():RawPointer<Char>;
+	@:native("iostools_keychain_clear") static function keychainClear():Bool;
+
+	@:native("iostools_gamepad_count") static function gamepadCount():Int;
+	@:native("iostools_gamepad_list") static function gamepadList():RawPointer<Char>;
+	@:native("iostools_gamepad_get") static function gamepadGet(index:Int):RawPointer<Char>;
+	@:native("iostools_gamepad_start_monitoring") static function gamepadStartMonitoring():Void;
+	@:native("iostools_gamepad_stop_monitoring") static function gamepadStopMonitoring():Void;
+	@:native("iostools_gamepad_set_player_index") static function gamepadSetPlayerIndex(index:Int, player:Int):Bool;
+	@:native("iostools_gamepad_set_light") static function gamepadSetLight(index:Int, red:Float, green:Float, blue:Float):Bool;
+	@:native("iostools_gamepad_vibrate") static function gamepadVibrate(index:Int, intensity:Float, sharpness:Float, duration:Float):Bool;
+	@:native("iostools_gamepad_stop_vibration") static function gamepadStopVibration(index:Int):Void;
+
+	@:native("iostools_accessibility_voice_over") static function accessibilityVoiceOver():Bool;
+	@:native("iostools_accessibility_switch_control") static function accessibilitySwitchControl():Bool;
+	@:native("iostools_accessibility_reduce_motion") static function accessibilityReduceMotion():Bool;
+	@:native("iostools_accessibility_reduce_transparency") static function accessibilityReduceTransparency():Bool;
+	@:native("iostools_accessibility_bold_text") static function accessibilityBoldText():Bool;
+	@:native("iostools_accessibility_darker_colors") static function accessibilityDarkerColors():Bool;
+	@:native("iostools_accessibility_invert_colors") static function accessibilityInvertColors():Bool;
+	@:native("iostools_accessibility_grayscale") static function accessibilityGrayscale():Bool;
+	@:native("iostools_accessibility_mono_audio") static function accessibilityMonoAudio():Bool;
+	@:native("iostools_accessibility_closed_captions") static function accessibilityClosedCaptions():Bool;
+	@:native("iostools_accessibility_differentiate_without_color") static function accessibilityDifferentiateWithoutColor():Bool;
+	@:native("iostools_accessibility_prefer_cross_fade") static function accessibilityPreferCrossFade():Bool;
+	@:native("iostools_accessibility_font_scale") static function accessibilityFontScale():Float;
+	@:native("iostools_accessibility_content_size") static function accessibilityContentSize():RawPointer<Char>;
+	@:native("iostools_accessibility_dark_mode") static function accessibilityDarkMode():Bool;
+	@:native("iostools_accessibility_announce") static function accessibilityAnnounce(text:ConstCharStar):Void;
+	@:native("iostools_accessibility_start_monitoring") static function accessibilityStartMonitoring():Void;
+	@:native("iostools_accessibility_stop_monitoring") static function accessibilityStopMonitoring():Void;
+
+	@:native("iostools_game_center_authenticate") static function gameCenterAuthenticate(requestId:Int):Void;
+	@:native("iostools_game_center_is_authenticated") static function gameCenterIsAuthenticated():Bool;
+	@:native("iostools_game_center_is_underage") static function gameCenterIsUnderage():Bool;
+	@:native("iostools_game_center_player_name") static function gameCenterPlayerName():RawPointer<Char>;
+	@:native("iostools_game_center_player_alias") static function gameCenterPlayerAlias():RawPointer<Char>;
+	@:native("iostools_game_center_player_id") static function gameCenterPlayerId():RawPointer<Char>;
+	@:native("iostools_game_center_team_player_id") static function gameCenterTeamPlayerId():RawPointer<Char>;
+	@:native("iostools_game_center_submit_score") static function gameCenterSubmitScore(requestId:Int, leaderboard:ConstCharStar, score:Float, context:Float):Void;
+	@:native("iostools_game_center_report_achievement") static function gameCenterReportAchievement(requestId:Int, identifier:ConstCharStar, percent:Float, banner:Bool):Void;
+	@:native("iostools_game_center_reset_achievements") static function gameCenterResetAchievements(requestId:Int):Void;
+	@:native("iostools_game_center_show") static function gameCenterShow(view:Int, leaderboard:ConstCharStar):Void;
+	@:native("iostools_game_center_set_access_point") static function gameCenterSetAccessPoint(visible:Bool, location:Int):Void;
 }
 #end

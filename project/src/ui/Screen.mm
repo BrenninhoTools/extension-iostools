@@ -91,3 +91,62 @@ bool iostools_screen_is_captured(void)
 {
 	return [UIScreen mainScreen].isCaptured;
 }
+
+@interface IOSToolsScreenObserver : NSObject
+@end
+
+@implementation IOSToolsScreenObserver
+
+- (instancetype)init
+{
+	self = [super init];
+
+	if (self)
+	{
+		NSNotificationCenter *center = [NSNotificationCenter defaultCenter];
+		[center addObserver:self selector:@selector(screenshot:) name:UIApplicationUserDidTakeScreenshotNotification object:nil];
+		[center addObserver:self selector:@selector(captured:) name:UIScreenCapturedDidChangeNotification object:nil];
+		[center addObserver:self selector:@selector(brightness:) name:UIScreenBrightnessDidChangeNotification object:nil];
+	}
+
+	return self;
+}
+
+- (void)dealloc
+{
+	[[NSNotificationCenter defaultCenter] removeObserver:self];
+}
+
+- (void)screenshot:(NSNotification *)notification
+{
+	iostools_emit(@"screenshot", @{});
+}
+
+- (void)captured:(NSNotification *)notification
+{
+	iostools_emit(@"screen_captured", @{@"captured": @([UIScreen mainScreen].isCaptured)});
+}
+
+- (void)brightness:(NSNotification *)notification
+{
+	iostools_emit(@"screen_brightness", @{@"brightness": @([UIScreen mainScreen].brightness)});
+}
+
+@end
+
+static IOSToolsScreenObserver *iostools_screen_observer = nil;
+
+void iostools_screen_start_monitoring(void)
+{
+	iostools_main(^{
+		if (iostools_screen_observer == nil)
+			iostools_screen_observer = [[IOSToolsScreenObserver alloc] init];
+	});
+}
+
+void iostools_screen_stop_monitoring(void)
+{
+	iostools_main(^{
+		iostools_screen_observer = nil;
+	});
+}

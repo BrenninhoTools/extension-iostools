@@ -19,17 +19,22 @@
 		<file name="${IOSTOOLS_DIR}/src/app/Notifications.mm" />
 		<file name="${IOSTOOLS_DIR}/src/app/Share.mm" />
 		<file name="${IOSTOOLS_DIR}/src/device/Device.mm" />
+		<file name="${IOSTOOLS_DIR}/src/device/Accessibility.mm" />
 		<file name="${IOSTOOLS_DIR}/src/ui/Screen.mm" />
 		<file name="${IOSTOOLS_DIR}/src/ui/Alert.mm" />
 		<file name="${IOSTOOLS_DIR}/src/ui/Clipboard.mm" />
 		<file name="${IOSTOOLS_DIR}/src/hardware/Haptic.mm" />
+		<file name="${IOSTOOLS_DIR}/src/hardware/HapticEngine.mm" />
 		<file name="${IOSTOOLS_DIR}/src/hardware/Motion.mm" />
 		<file name="${IOSTOOLS_DIR}/src/hardware/Flashlight.mm" />
+		<file name="${IOSTOOLS_DIR}/src/hardware/Gamepad.mm" />
 		<file name="${IOSTOOLS_DIR}/src/media/Audio.mm" />
 		<file name="${IOSTOOLS_DIR}/src/media/Speech.mm" />
 		<file name="${IOSTOOLS_DIR}/src/net/Network.mm" />
 		<file name="${IOSTOOLS_DIR}/src/security/Permissions.mm" />
 		<file name="${IOSTOOLS_DIR}/src/security/Biometrics.mm" />
+		<file name="${IOSTOOLS_DIR}/src/security/Keychain.mm" />
+		<file name="${IOSTOOLS_DIR}/src/games/GameCenter.mm" />
 	</files>
 
 	<target id="haxe" if="iphone">

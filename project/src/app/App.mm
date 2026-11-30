@@ -117,3 +117,48 @@ int iostools_app_get_badge(void)
 	return (int)[UIApplication sharedApplication].applicationIconBadgeNumber;
 #pragma clang diagnostic pop
 }
+
+bool iostools_app_supports_alternate_icons(void)
+{
+	return [UIApplication sharedApplication].supportsAlternateIcons;
+}
+
+char *iostools_app_alternate_icon(void)
+{
+	return iostools_copy([UIApplication sharedApplication].alternateIconName ?: @"");
+}
+
+void iostools_app_set_alternate_icon(int requestId, const char *name)
+{
+	NSString *icon = iostools_ns(name);
+
+	iostools_main(^{
+		UIApplication *application = [UIApplication sharedApplication];
+
+		if (!application.supportsAlternateIcons)
+		{
+			iostools_emit(@"alternate_icon", @{@"id": @(requestId), @"success": @NO, @"error": @"Alternate icons are not supported"});
+			return;
+		}
+
+		[application setAlternateIconName:(icon.length == 0 ? nil : icon) completionHandler:^(NSError *error) {
+			iostools_emit(@"alternate_icon", @{@"id": @(requestId), @"success": @(error == nil), @"error": error == nil ? @"" : (error.localizedDescription ?: @"")});
+		}];
+	});
+}
+
+bool iostools_app_is_testflight(void)
+{
+	NSURL *receipt = [NSBundle mainBundle].appStoreReceiptURL;
+	return receipt != nil && [receipt.lastPathComponent isEqualToString:@"sandboxReceipt"];
+}
+
+bool iostools_app_open_app_store(const char *appId)
+{
+	NSString *identifier = iostools_ns(appId);
+
+	if (identifier.length == 0)
+		return false;
+
+	return iostools_app_open_url([[NSString stringWithFormat:@"itms-apps://apps.apple.com/app/id%@", identifier] UTF8String]);
+}

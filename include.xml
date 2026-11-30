@@ -11,5 +11,9 @@
 		<dependency name="Network.framework" />
 		<dependency name="CoreMotion.framework" />
 		<dependency name="LocalAuthentication.framework" />
+		<dependency name="Security.framework" />
+		<dependency name="CoreHaptics.framework" />
+		<dependency name="GameController.framework" />
+		<dependency name="GameKit.framework" />
 	</section>
 </project>

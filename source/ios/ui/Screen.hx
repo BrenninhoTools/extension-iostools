@@ -1,7 +1,11 @@
 package ios.ui;
 
 #if ios
+import ios.events.Callback;
+import ios.events.Signal;
+import ios.events.Signal0;
 import ios.internal.Native;
+import ios.internal.Util;
 
 class Screen
 {
@@ -16,6 +20,38 @@ class Screen
 	public static var safeArea(get, never):SafeArea;
 	public static var maxFPS(get, never):Int;
 	public static var isCaptured(get, never):Bool;
+
+	public static var onScreenshot(default, null):Signal0 = new Signal0();
+	public static var onCaptureChange(default, null):Signal<Bool> = new Signal<Bool>();
+	public static var onBrightnessChange(default, null):Signal<Float> = new Signal<Float>();
+
+	static var listening:Bool = false;
+
+	public static function startMonitoring():Void
+	{
+		if (!listening)
+		{
+			listening = true;
+			Callback.addListener(function(event:String, data:Dynamic):Void
+			{
+				switch (event)
+				{
+					case "screenshot":
+						onScreenshot.dispatch();
+					case "screen_captured":
+						onCaptureChange.dispatch(Util.field(data, "captured", false));
+					case "screen_brightness":
+						onBrightnessChange.dispatch(Util.field(data, "brightness", 0.0));
+					default:
+				}
+			});
+		}
+
+		Native.screenStartMonitoring();
+	}
+
+	public static function stopMonitoring():Void
+		Native.screenStopMonitoring();
 
 	static function get_brightness():Float
 		return Native.screenGetBrightness();

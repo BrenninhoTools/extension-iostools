@@ -1,6 +1,8 @@
 package ios.app;
 
 #if ios
+import ios.events.Callback;
+import ios.events.RequestResult;
 import ios.internal.Native;
 import ios.internal.Util;
 
@@ -12,6 +14,25 @@ class App
 	public static var displayName(get, never):String;
 	public static var state(get, never):AppState;
 	public static var badge(get, set):Int;
+	public static var supportsAlternateIcons(get, never):Bool;
+	public static var alternateIcon(get, never):String;
+	public static var isTestFlight(get, never):Bool;
+
+	public static function setAlternateIcon(?name:String, ?onResult:RequestResult->Void):Void
+	{
+		var id:Int = Callback.register(onResult == null ? null : function(data:Dynamic):Void
+		{
+			onResult({
+				success: Util.field(data, "success", false),
+				error: Util.field(data, "error", "")
+			});
+		});
+
+		Native.appSetAlternateIcon(id, Util.safe(name));
+	}
+
+	public static function openAppStore(appId:String):Bool
+		return Native.appOpenAppStore(Util.safe(appId));
 
 	public static function openURL(url:String):Bool
 		return Native.appOpenURL(Util.safe(url));
@@ -39,6 +60,15 @@ class App
 
 	static function get_state():AppState
 		return Native.appState();
+
+	static function get_supportsAlternateIcons():Bool
+		return Native.appSupportsAlternateIcons();
+
+	static function get_alternateIcon():String
+		return Util.str(Native.appAlternateIcon());
+
+	static function get_isTestFlight():Bool
+		return Native.appIsTestFlight();
 
 	static function get_badge():Int
 		return Native.appGetBadge();
