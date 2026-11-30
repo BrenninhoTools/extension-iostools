@@ -10,26 +10,26 @@
 
 	<files id="iostools" if="iphone">
 		<compilerflag value="-I${IOSTOOLS_DIR}/include" />
-		<compilerflag value="-I${IOSTOOLS_DIR}/src" />
+		<compilerflag value="-I${IOSTOOLS_DIR}/src/core" />
 		<compilerflag value="-fobjc-arc" />
 
-		<file name="${IOSTOOLS_DIR}/src/Core.mm" />
-		<file name="${IOSTOOLS_DIR}/src/Device.mm" />
-		<file name="${IOSTOOLS_DIR}/src/App.mm" />
-		<file name="${IOSTOOLS_DIR}/src/Paths.mm" />
-		<file name="${IOSTOOLS_DIR}/src/Screen.mm" />
-		<file name="${IOSTOOLS_DIR}/src/Haptic.mm" />
-		<file name="${IOSTOOLS_DIR}/src/Alert.mm" />
-		<file name="${IOSTOOLS_DIR}/src/Clipboard.mm" />
-		<file name="${IOSTOOLS_DIR}/src/Share.mm" />
-		<file name="${IOSTOOLS_DIR}/src/Permissions.mm" />
-		<file name="${IOSTOOLS_DIR}/src/Notifications.mm" />
-		<file name="${IOSTOOLS_DIR}/src/Network.mm" />
-		<file name="${IOSTOOLS_DIR}/src/Audio.mm" />
-		<file name="${IOSTOOLS_DIR}/src/Motion.mm" />
-		<file name="${IOSTOOLS_DIR}/src/Flashlight.mm" />
-		<file name="${IOSTOOLS_DIR}/src/Speech.mm" />
-		<file name="${IOSTOOLS_DIR}/src/Biometrics.mm" />
+		<file name="${IOSTOOLS_DIR}/src/core/Core.mm" />
+		<file name="${IOSTOOLS_DIR}/src/app/App.mm" />
+		<file name="${IOSTOOLS_DIR}/src/app/Paths.mm" />
+		<file name="${IOSTOOLS_DIR}/src/app/Notifications.mm" />
+		<file name="${IOSTOOLS_DIR}/src/app/Share.mm" />
+		<file name="${IOSTOOLS_DIR}/src/device/Device.mm" />
+		<file name="${IOSTOOLS_DIR}/src/ui/Screen.mm" />
+		<file name="${IOSTOOLS_DIR}/src/ui/Alert.mm" />
+		<file name="${IOSTOOLS_DIR}/src/ui/Clipboard.mm" />
+		<file name="${IOSTOOLS_DIR}/src/hardware/Haptic.mm" />
+		<file name="${IOSTOOLS_DIR}/src/hardware/Motion.mm" />
+		<file name="${IOSTOOLS_DIR}/src/hardware/Flashlight.mm" />
+		<file name="${IOSTOOLS_DIR}/src/media/Audio.mm" />
+		<file name="${IOSTOOLS_DIR}/src/media/Speech.mm" />
+		<file name="${IOSTOOLS_DIR}/src/net/Network.mm" />
+		<file name="${IOSTOOLS_DIR}/src/security/Permissions.mm" />
+		<file name="${IOSTOOLS_DIR}/src/security/Biometrics.mm" />
 	</files>
 
 	<target id="haxe" if="iphone">
