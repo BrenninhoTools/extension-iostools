@@ -23,6 +23,7 @@
 		<file name="${IOSTOOLS_DIR}/src/ui/Screen.mm" />
 		<file name="${IOSTOOLS_DIR}/src/ui/Alert.mm" />
 		<file name="${IOSTOOLS_DIR}/src/ui/Clipboard.mm" />
+		<file name="${IOSTOOLS_DIR}/src/ui/Keyboard.mm" />
 		<file name="${IOSTOOLS_DIR}/src/hardware/Haptic.mm" />
 		<file name="${IOSTOOLS_DIR}/src/hardware/HapticEngine.mm" />
 		<file name="${IOSTOOLS_DIR}/src/hardware/Motion.mm" />

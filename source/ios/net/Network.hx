@@ -2,7 +2,9 @@ package ios.net;
 
 #if ios
 import ios.events.Callback;
+import ios.events.Signal;
 import ios.internal.Native;
+import ios.internal.Util;
 
 class Network
 {
@@ -11,9 +13,22 @@ class Network
 	public static var isExpensive(get, never):Bool;
 	public static var isConstrained(get, never):Bool;
 
+	public static var onChange(default, null):Signal<Bool> = new Signal<Bool>();
+
+	static var listening:Bool = false;
+
 	public static function start():Void
 	{
 		Callback.init();
+		if (!listening)
+		{
+			listening = true;
+			Callback.addListener(function(event:String, data:Dynamic):Void
+			{
+				if (event == "network")
+					onChange.dispatch(Util.field(data, "connected", false));
+			});
+		}
 		Native.networkStart();
 	}
 

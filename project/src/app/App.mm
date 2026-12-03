@@ -162,3 +162,64 @@ bool iostools_app_open_app_store(const char *appId)
 
 	return iostools_app_open_url([[NSString stringWithFormat:@"itms-apps://apps.apple.com/app/id%@", identifier] UTF8String]);
 }
+
+static NSMutableDictionary<NSNumber *, NSNumber *> *iostools_background_tasks = nil;
+static int iostools_next_background_task = 1;
+
+int iostools_app_begin_background_task(const char *name)
+{
+	__block int result = 0;
+
+	void (^work)(void) = ^{
+		if (iostools_background_tasks == nil)
+			iostools_background_tasks = [NSMutableDictionary dictionary];
+
+		int taskId = iostools_next_background_task++;
+		NSNumber *key = @(taskId);
+		NSString *taskName = name ? iostools_ns(name) : @"iostools";
+
+		UIBackgroundTaskIdentifier identifier = [[UIApplication sharedApplication] beginBackgroundTaskWithName:taskName expirationHandler:^{
+			NSNumber *stored = iostools_background_tasks[key];
+
+			if (stored != nil)
+			{
+				[[UIApplication sharedApplication] endBackgroundTask:(UIBackgroundTaskIdentifier)[stored unsignedIntegerValue]];
+				[iostools_background_tasks removeObjectForKey:key];
+				iostools_emit(@"background_task_expired", @{ @"task": key });
+			}
+		}];
+
+		if (identifier == UIBackgroundTaskInvalid)
+			return;
+
+		iostools_background_tasks[key] = @((NSUInteger)identifier);
+		result = taskId;
+	};
+
+	if ([NSThread isMainThread])
+		work();
+	else
+		dispatch_sync(dispatch_get_main_queue(), work);
+
+	return result;
+}
+
+void iostools_app_end_background_task(int taskId)
+{
+	iostools_main(^{
+		NSNumber *key = @(taskId);
+		NSNumber *stored = iostools_background_tasks[key];
+
+		if (stored == nil)
+			return;
+
+		[[UIApplication sharedApplication] endBackgroundTask:(UIBackgroundTaskIdentifier)[stored unsignedIntegerValue]];
+		[iostools_background_tasks removeObjectForKey:key];
+	});
+}
+
+double iostools_app_background_time_remaining(void)
+{
+	NSTimeInterval remaining = [UIApplication sharedApplication].backgroundTimeRemaining;
+	return remaining > 1e8 ? -1 : remaining;
+}

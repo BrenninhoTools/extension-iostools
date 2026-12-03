@@ -57,6 +57,15 @@ extern class Native
 	@:native("iostools_app_set_alternate_icon") static function appSetAlternateIcon(requestId:Int, name:ConstCharStar):Void;
 	@:native("iostools_app_is_testflight") static function appIsTestFlight():Bool;
 	@:native("iostools_app_open_app_store") static function appOpenAppStore(appId:ConstCharStar):Bool;
+	@:native("iostools_app_begin_background_task") static function appBeginBackgroundTask(name:ConstCharStar):Int;
+	@:native("iostools_app_end_background_task") static function appEndBackgroundTask(taskId:Int):Void;
+	@:native("iostools_app_background_time_remaining") static function appBackgroundTimeRemaining():Float;
+
+	@:native("iostools_keyboard_start_monitoring") static function keyboardStartMonitoring():Void;
+	@:native("iostools_keyboard_stop_monitoring") static function keyboardStopMonitoring():Void;
+	@:native("iostools_keyboard_is_visible") static function keyboardIsVisible():Bool;
+	@:native("iostools_keyboard_height_value") static function keyboardHeight():Float;
+	@:native("iostools_keyboard_dismiss") static function keyboardDismiss():Void;
 
 	@:native("iostools_paths_documents") static function pathsDocuments():RawPointer<Char>;
 	@:native("iostools_paths_library") static function pathsLibrary():RawPointer<Char>;

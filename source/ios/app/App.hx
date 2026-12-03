@@ -46,6 +46,37 @@ class App
 	public static function requestReview():Void
 		Native.appRequestReview();
 
+	public static var backgroundTimeRemaining(get, never):Float;
+
+	public static function beginBackgroundTask(name:String = "iostools"):Int
+		return Native.appBeginBackgroundTask(Util.safe(name));
+
+	public static function endBackgroundTask(taskId:Int):Void
+	{
+		if (taskId > 0)
+			Native.appEndBackgroundTask(taskId);
+	}
+
+	public static function runInBackground(name:String, work:Void->Void):Void
+	{
+		var taskId:Int = beginBackgroundTask(name);
+
+		try
+		{
+			work();
+		}
+		catch (e:Dynamic)
+		{
+			endBackgroundTask(taskId);
+			throw e;
+		}
+
+		endBackgroundTask(taskId);
+	}
+
+	static function get_backgroundTimeRemaining():Float
+		return Native.appBackgroundTimeRemaining();
+
 	static function get_bundleId():String
 		return Util.str(Native.appBundleId());
 

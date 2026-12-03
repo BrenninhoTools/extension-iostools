@@ -55,6 +55,9 @@ char *iostools_app_alternate_icon(void);
 void iostools_app_set_alternate_icon(int requestId, const char *name);
 bool iostools_app_is_testflight(void);
 bool iostools_app_open_app_store(const char *appId);
+int iostools_app_begin_background_task(const char *name);
+void iostools_app_end_background_task(int taskId);
+double iostools_app_background_time_remaining(void);
 
 char *iostools_paths_documents(void);
 char *iostools_paths_library(void);
@@ -115,6 +118,12 @@ void iostools_notifications_cancel(const char *identifier);
 void iostools_notifications_cancel_all(void);
 void iostools_notifications_clear_delivered(void);
 void iostools_notifications_set_foreground_presentation(bool enabled);
+
+void iostools_keyboard_start_monitoring(void);
+void iostools_keyboard_stop_monitoring(void);
+bool iostools_keyboard_is_visible(void);
+double iostools_keyboard_height_value(void);
+void iostools_keyboard_dismiss(void);
 
 void iostools_network_start(void);
 void iostools_network_stop(void);
