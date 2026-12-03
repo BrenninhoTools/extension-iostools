@@ -19,7 +19,7 @@ class Callback
 			return;
 
 		initialized = true;
-		Native.setEventCallback(untyped __cpp__('::cpp::Function<void (const char*)>(&::ios::CallbackBridge::receive)'));
+		Native.setEventCallback(untyped __cpp__('::cpp::Function<void (const char*)>(&::ios::events::CallbackBridge::receive)'));
 	}
 
 	public static function addListener(listener:EventListener):Void
