@@ -20,7 +20,7 @@ Classes are grouped in packages under `ios` (`ios.app`, `ios.device`, `ios.ui`, 
 
 | Class | What it does |
 | --- | --- |
-| `ios.app.App` | Bundle id, version, build, display name, app state, open URLs, open Settings and the App Store, review prompt, badge number, alternate app icons, TestFlight detection |
+| `ios.app.App` | Bundle id, version, build, display name, app state, open URLs, open Settings and the App Store, review prompt, badge number, alternate app icons, TestFlight detection, background tasks |
 | `ios.app.Paths` | Documents, Library, Caches, Application Support, tmp and bundle paths, free/total disk space, exclude files from iCloud backup |
 | `ios.app.Share` | Native share sheet for text, links and files |
 | `ios.app.Notifications` | Local notifications, cancel, clear and foreground presentation |
@@ -28,6 +28,7 @@ Classes are grouped in packages under `ios` (`ios.app`, `ios.device`, `ios.ui`, 
 | `ios.device.Accessibility` | VoiceOver, Switch Control, reduce motion and transparency, bold text, darker colors, invert colors, grayscale, mono audio, captions, font scale, dark mode, announcements and change events |
 | `ios.ui.Screen` | Brightness, keep screen awake, scale, size, safe area insets, max FPS, screen recording detection, screenshot, recording and brightness events |
 | `ios.ui.Alert` | Native alerts, action sheets, confirm dialogs and text prompts |
+| `ios.ui.Keyboard` | Keyboard visible state and height, change events, dismiss |
 | `ios.ui.Toast` | Android-style toast messages |
 | `ios.ui.Clipboard` | Read, write and clear the clipboard |
 | `ios.hardware.Haptic` | Impact, notification and selection feedback, classic vibration, Core Haptics taps, rumbles, custom patterns and heartbeat |
@@ -36,7 +37,7 @@ Classes are grouped in packages under `ios` (`ios.app`, `ios.device`, `ios.ui`, 
 | `ios.hardware.Flashlight` | Turn the torch on and off with a brightness level |
 | `ios.media.Audio` | Audio session category, activation, other audio playing, output volume, headphones |
 | `ios.media.Speech` | Text to speech with language, rate, pitch and volume, pause and resume |
-| `ios.net.Network` | Connection state and type (Wi-Fi, cellular, wired), expensive/constrained paths |
+| `ios.net.Network` | Connection state and type (Wi-Fi, cellular, wired), expensive/constrained paths, `onChange` signal |
 | `ios.security.Permissions` | Status and requests for camera, microphone, photos and notifications |
 | `ios.security.Biometrics` | Face ID, Touch ID and Optic ID detection and authentication, with passcode fallback |
 | `ios.security.Keychain` | Strings and objects stored in the Keychain, kept after reinstalls, with optional iCloud sync |
@@ -154,11 +155,25 @@ if (Accessibility.reduceMotion)
 	camera.shakeEnabled = false;
 ```
 
+### Keyboard and background tasks
+
+```haxe
+Keyboard.startMonitoring();
+Keyboard.onChange.add(visible -> moveTextField(visible ? Keyboard.height : 0));
+
+App.runInBackground("save", () -> save.flush());
+
+var task = App.beginBackgroundTask("upload");
+upload(() -> App.endBackgroundTask(task));
+```
+
+`Keyboard.height` is in pixels. `runInBackground` keeps the app alive while the work runs after it goes to the background, and `backgroundTimeRemaining` gives the seconds left (`-1` while in the foreground).
+
 Game Center needs the Game Center capability on your App ID. Alternate icons have to be listed under `CFBundleAlternateIcons` in the Info.plist.
 
 ## Events
 
-Some features keep sending events after they start. Modules with their own signals (`Screen`, `Gamepad`, `Accessibility`, `GameCenter`) also dispatch typed events. Listen to everything through `ios.events.Callback`:
+Some features keep sending events after they start. Modules with their own signals (`Screen`, `Keyboard`, `Network`, `Gamepad`, `Accessibility`, `GameCenter`) also dispatch typed events. Listen to everything through `ios.events.Callback`:
 
 ```haxe
 Device.startMonitoring();
@@ -188,6 +203,8 @@ Callback.addListener(function(event:String, data:Dynamic):Void
 | `low_power_mode` | `enabled` |
 | `memory_warning` | none |
 | `network` | `connected`, `type`, `expensive`, `constrained` |
+| `keyboard` | `visible`, `height` (pixels) |
+| `background_task_expired` | `task` |
 | `audio_interruption` | `began`, `shouldResume` |
 | `audio_route` | `reason`, `headphones` |
 | `notification_scheduled` | `identifier`, `success`, `error` |
