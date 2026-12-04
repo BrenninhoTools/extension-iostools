@@ -5,6 +5,7 @@ import cpp.Char;
 import cpp.RawPointer;
 import haxe.Json;
 
+@:unreflective
 class Util
 {
 	public static inline function str(ptr:RawPointer<Char>):String
