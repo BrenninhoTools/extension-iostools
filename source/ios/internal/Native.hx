@@ -118,6 +118,10 @@ extern class Native
 
 	@:native("iostools_share") static function share(requestId:Int, text:ConstCharStar, url:ConstCharStar, files:ConstCharStar):Void;
 
+	@:native("iostools_documents_pick") static function documentsPick(requestId:Int, types:ConstCharStar, multiple:Bool, destination:ConstCharStar):Void;
+	@:native("iostools_documents_export") static function documentsExport(requestId:Int, files:ConstCharStar):Void;
+	@:native("iostools_documents_inbox") static function documentsInbox():RawPointer<Char>;
+
 	@:native("iostools_permission_status") static function permissionStatus(type:Int):Int;
 	@:native("iostools_permission_request") static function permissionRequest(requestId:Int, type:Int):Void;
 

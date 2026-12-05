@@ -4,8 +4,8 @@
 	"license": "MIT",
 	"tags": ["ios", "objective-c", "native", "extension", "lime", "openfl", "flixel", "cpp", "mobile"],
 	"description": "A library for Haxe/Lime that gives access to native iOS features using Objective-C.",
-	"version": "2.1.0",
-	"releasenote": "Adds Keyboard events, background tasks and Network.onChange.",
+	"version": "2.2.0",
+	"releasenote": "Adds Documents to pick files from the Files app, export files and read the Inbox.",
 	"classPath": "source",
 	"contributors": ["Brenninho123"],
 	"dependencies": {}

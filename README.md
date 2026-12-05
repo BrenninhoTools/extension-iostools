@@ -23,6 +23,7 @@ Classes are grouped in packages under `ios` (`ios.app`, `ios.device`, `ios.ui`, 
 | `ios.app.App` | Bundle id, version, build, display name, app state, open URLs, open Settings and the App Store, review prompt, badge number, alternate app icons, TestFlight detection, background tasks |
 | `ios.app.Paths` | Documents, Library, Caches, Application Support, tmp and bundle paths, free/total disk space, exclude files from iCloud backup |
 | `ios.app.Share` | Native share sheet for text, links and files |
+| `ios.app.Documents` | Pick files from the Files app (copied into the app), export files to Files and other apps, read and clear the `Documents/Inbox` folder |
 | `ios.app.Notifications` | Local notifications, cancel, clear and foreground presentation |
 | `ios.device.Device` | Name, model, machine identifier, iOS version, battery, thermal state, low power mode, memory, CPU count, locale, language, region, timezone, orientation |
 | `ios.device.Accessibility` | VoiceOver, Switch Control, reduce motion and transparency, bold text, darker colors, invert colors, grayscale, mono audio, captions, font scale, dark mode, announcements and change events |
@@ -171,6 +172,15 @@ upload(() -> App.endBackgroundTask(task));
 
 Game Center needs the Game Center capability on your App ID. Alternate icons have to be listed under `CFBundleAlternateIcons` in the Info.plist.
 
+### Files
+
+```haxe
+Documents.pick(["zip", "fnfc"], true, result -> for (file in result.files) trace(file.path, file.size));
+Documents.export([Paths.documents + "/replay.json"]);
+```
+
+Types can be extensions, MIME types or UTIs. Picked files are copied to `tmp/iostools-picked`, or to the folder you pass.
+
 ## Events
 
 Some features keep sending events after they start. Modules with their own signals (`Screen`, `Keyboard`, `Network`, `Gamepad`, `Accessibility`, `GameCenter`) also dispatch typed events. Listen to everything through `ios.events.Callback`:
@@ -237,6 +247,8 @@ iOS needs a usage description before asking for some permissions, otherwise the 
 | `PHOTOS_ADD_ONLY` | `NSPhotoLibraryAddUsageDescription` |
 | `Biometrics.authenticate` with Face ID | `NSFaceIDUsageDescription` |
 | `Motion.start(ALTIMETER)` | `NSMotionUsageDescription` |
+
+To let other apps open files with your app, add `CFBundleDocumentTypes` (and `UTImportedTypeDeclarations` for custom extensions). Files opened that way land in `Documents/Inbox`, read them with `Documents.inbox()`.
 
 To open other apps with `App.canOpenURL`, add their schemes to `LSApplicationQueriesSchemes`.
 

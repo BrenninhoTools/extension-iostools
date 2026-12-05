@@ -110,6 +110,10 @@ void iostools_clipboard_clear(void);
 
 void iostools_share(int requestId, const char *text, const char *url, const char *files);
 
+void iostools_documents_pick(int requestId, const char *types, bool multiple, const char *destination);
+void iostools_documents_export(int requestId, const char *files);
+char *iostools_documents_inbox(void);
+
 int iostools_permission_status(int type);
 void iostools_permission_request(int requestId, int type);
 

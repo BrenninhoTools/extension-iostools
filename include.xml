@@ -3,6 +3,7 @@
 	<section if="ios">
 		<dependency name="Foundation.framework" />
 		<dependency name="UIKit.framework" />
+		<dependency name="MobileCoreServices.framework" />
 		<dependency name="AVFoundation.framework" />
 		<dependency name="AudioToolbox.framework" />
 		<dependency name="Photos.framework" />

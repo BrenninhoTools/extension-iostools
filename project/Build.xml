@@ -18,6 +18,7 @@
 		<file name="${IOSTOOLS_DIR}/src/app/Paths.mm" />
 		<file name="${IOSTOOLS_DIR}/src/app/Notifications.mm" />
 		<file name="${IOSTOOLS_DIR}/src/app/Share.mm" />
+		<file name="${IOSTOOLS_DIR}/src/app/Documents.mm" />
 		<file name="${IOSTOOLS_DIR}/src/device/Device.mm" />
 		<file name="${IOSTOOLS_DIR}/src/device/Accessibility.mm" />
 		<file name="${IOSTOOLS_DIR}/src/ui/Screen.mm" />
